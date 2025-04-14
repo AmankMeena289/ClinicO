@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken'
+console.log('hello')
 
 // user authentication middleware
 const authUser = async (req, res, next) => {
