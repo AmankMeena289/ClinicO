@@ -18,30 +18,31 @@ const Login = () => {
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
-
-    if (state === 'Admin') {
-
-      const { data } = await axios.post(backendUrl + '/api/admin/login', { email, password })
-      if (data.success) {
-        setAToken(data.token)
-        localStorage.setItem('aToken', data.token)
+  
+    try {
+      if (state === 'Admin') {
+        const { data } = await axios.post(backendUrl + '/api/admin/login', { email, password });
+        if (data.success) {
+          setAToken(data.token);
+          localStorage.setItem('aToken', data.token);
+        } else {
+          toast.error(data.message);
+        }
       } else {
-        toast.error(data.message)
+        const { data } = await axios.post(backendUrl + '/api/doctor/login', { email, password });
+        if (data.success) {
+          setDToken(data.token);
+          localStorage.setItem('dToken', data.token);
+        } else {
+          toast.error(data.message);
+        }
       }
-
-    } else {
-
-      const { data } = await axios.post(backendUrl + '/api/doctor/login', { email, password })
-      if (data.success) {
-        setDToken(data.token)
-        localStorage.setItem('dToken', data.token)
-      } else {
-        toast.error(data.message)
-      }
-
+    } catch (error) {
+      console.error("Login failed:", error);
+      toast.error("Login failed: " + (error.response?.data?.message || error.message));
     }
-
-  }
+  };
+  
 
   return (
     <form onSubmit={onSubmitHandler} className='min-h-[80vh] flex items-center'>
