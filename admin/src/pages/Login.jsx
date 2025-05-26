@@ -5,9 +5,7 @@ import { AdminContext } from '../context/AdminContext'
 import { toast } from 'react-toastify'
 
 const Login = () => {
-
   const [state, setState] = useState('Admin')
-
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
@@ -18,7 +16,7 @@ const Login = () => {
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
-  
+
     try {
       if (state === 'Admin') {
         const { data } = await axios.post(backendUrl + '/api/admin/login', { email, password });
@@ -42,28 +40,79 @@ const Login = () => {
       toast.error("Login failed: " + (error.response?.data?.message || error.message));
     }
   };
-  
 
   return (
-    <form onSubmit={onSubmitHandler} className='min-h-[80vh] flex items-center'>
-      <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-[#5E5E5E] text-sm shadow-lg'>
-        <p className='text-2xl font-semibold m-auto'><span className='text-primary'>{state}</span> Login</p>
-        <div className='w-full '>
-          <p>Email</p>
-          <input onChange={(e) => setEmail(e.target.value)} value={email} className='border border-[#DADADA] rounded w-full p-2 mt-1' type="email" required />
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-6">
+      <form
+        onSubmit={onSubmitHandler}
+        className="bg-white max-w-xl w-full rounded-2xl border-2 border-gray-300 shadow-lg p-12 space-y-8"
+      >
+        <h2 className="text-4xl font-extrabold text-gray-900 text-center tracking-tight">
+          <span className="text-indigo-600">{state}</span> Login
+        </h2>
+
+        <div className="space-y-4">
+          <label htmlFor="email" className="block text-lg font-semibold text-gray-700">
+            Email Address
+          </label>
+          <input
+            id="email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            className="w-full border-2 border-gray-300 rounded-lg px-5 py-3 text-lg placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-indigo-400 focus:border-indigo-600 transition"
+          />
         </div>
-        <div className='w-full '>
-          <p>Password</p>
-          <input onChange={(e) => setPassword(e.target.value)} value={password} className='border border-[#DADADA] rounded w-full p-2 mt-1' type="password" required />
+
+        <div className="space-y-4">
+          <label htmlFor="password" className="block text-lg font-semibold text-gray-700">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+            className="w-full border-2 border-gray-300 rounded-lg px-5 py-3 text-lg placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-indigo-400 focus:border-indigo-600 transition"
+          />
         </div>
-        <button className='bg-primary text-white w-full py-2 rounded-md text-base'>Login</button>
-        {
-          state === 'Admin'
-            ? <p>Doctor Login? <span onClick={() => setState('Doctor')} className='text-primary underline cursor-pointer'>Click here</span></p>
-            : <p>Admin Login? <span onClick={() => setState('Admin')} className='text-primary underline cursor-pointer'>Click here</span></p>
-        }
-      </div>
-    </form>
+
+        <button
+          type="submit"
+          className="w-full bg-indigo-600 text-white font-bold text-xl py-4 rounded-lg shadow-md hover:bg-indigo-700 transition"
+        >
+          Login
+        </button>
+
+        <p className="text-center text-gray-700 text-lg">
+          {state === 'Admin' ? (
+            <>
+              Doctor Login?{' '}
+              <span
+                onClick={() => setState('Doctor')}
+                className="text-indigo-600 cursor-pointer underline font-semibold"
+              >
+                Click here
+              </span>
+            </>
+          ) : (
+            <>
+              Admin Login?{' '}
+              <span
+                onClick={() => setState('Admin')}
+                className="text-indigo-600 cursor-pointer underline font-semibold"
+              >
+                Click here
+              </span>
+            </>
+          )}
+        </p>
+      </form>
+    </div>
   )
 }
 
