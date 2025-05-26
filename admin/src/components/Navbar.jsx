@@ -5,7 +5,6 @@ import { AdminContext } from '../context/AdminContext'
 import { useNavigate } from 'react-router-dom'
 
 const Navbar = () => {
-
   const { dToken, setDToken } = useContext(DoctorContext)
   const { aToken, setAToken } = useContext(AdminContext)
 
@@ -20,12 +19,28 @@ const Navbar = () => {
   }
 
   return (
-    <div className='flex justify-between items-center px-4 sm:px-10 py-3 border-b bg-white'>
-      <div className='flex items-center gap-2 text-xs'>
-        <img onClick={() => navigate('/')} className='w-36 sm:w-40 cursor-pointer' src={assets.admin_logo} alt="" />
-        <p className='border px-2.5 py-0.5 rounded-full border-gray-500 text-gray-600'>{aToken ? 'Admin' : 'Doctor'}</p>
+    <div className="flex justify-between items-center px-12 py-8 min-h-[100px] bg-gradient-to-r from-gray-100 via-gray-50 to-gray-100 border-b border-gray-300 shadow-md backdrop-blur-md">
+      <div className="flex items-center gap-8">
+        <img 
+          onClick={() => navigate('/')} 
+          className="w-48 cursor-pointer hover:scale-105 transition-transform duration-300 drop-shadow-sm" 
+          src={assets.admin_logo} 
+          alt="App Logo" 
+        />
+        <div className="relative">
+          <p className="px-6 py-2.5 rounded-full text-base font-medium text-gray-700 bg-gradient-to-r from-gray-200 to-gray-300 border border-gray-400 shadow hover:shadow-md transition-all duration-300">
+            {aToken ? 'Admin' : 'Doctor'}
+          </p>
+          <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-green-400 rounded-full animate-ping shadow-sm"></div>
+          <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-green-500 rounded-full shadow-md"></div>
+        </div>
       </div>
-      <button onClick={() => logout()} className='bg-primary text-white text-sm px-10 py-2 rounded-full'>Logout</button>
+      <button 
+        onClick={logout} 
+        className="bg-gray-700 hover:bg-gray-800 text-white text-sm font-semibold px-10 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-300"
+      >
+        Logout
+      </button>
     </div>
   )
 }
