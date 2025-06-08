@@ -4,6 +4,11 @@
 
 @tailwind utilities;
 
-* {
-  font-family: 'Outfit', sans-serif;
+
+*{
+    font-family: Outfit;
+}
+
+::-webkit-scrollbar{
+    display: none;
 }
