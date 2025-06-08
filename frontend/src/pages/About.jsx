@@ -24,7 +24,7 @@ const About = () => {
             appointments and managing their health records.
           </p>
           <p>
-            Prescripto is committed to excellence in healthcare technology. We
+            Clinico is committed to excellence in healthcare technology. We
             continuously strive to enhance our platform, integrating the latest
             advancements to improve user experience and deliver superior
             service. Whether you're booking your first appointment or managing
