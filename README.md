@@ -35,7 +35,7 @@ Image uploads need Cloudinary keys, and payments need Stripe or Razorpay keys.
 ClinicO is a team project, originally developed at [satyamgitsat2944/Clinico](https://github.com/satyamgitsat2944/Clinico). The commit history keeps each author's work.
 
 - [satyamgitsat2944](https://github.com/satyamgitsat2944) (Satyam Shahi)
-- [AmankMeena289](https://github.com/AmankMeena289)
+- [AmankMeena289](https://github.com/AmankMeena289) (Aman Meena)
 - [SA1024ag](https://github.com/SA1024ag)
 - [Akashkrp](https://github.com/Akashkrp) (Akash Kumar Prasad)
 - [singhtheking060605](https://github.com/singhtheking060605) (Akash Singh)
